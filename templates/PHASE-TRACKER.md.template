@@ -1,0 +1,93 @@
+# {Phase Name} — Implementation Tracker
+
+**Owner**: {name}
+**Started**: {date}
+**Target**: {goal — e.g., "Ship all N tickets, get feature X live"}
+**Spec**: `docs/{spec-file}.md`
+
+---
+
+## Status Overview
+
+| # | Ticket | Branch | Status | PR | Merged | Notes |
+|---|--------|--------|--------|----|--------|-------|
+| 1 | {Name} | `feat/{phase}-{name}` | ⬜ | — | — | |
+| 2 | {Name} | `feat/{phase}-{name}` | ⬜ | — | — | |
+| 3 | {Name} | `feat/{phase}-{name}` | ⬜ | — | — | |
+
+**Legend**: ⬜ Not Started | 🔨 In Progress | 🔍 In Review | ✅ Merged | ❌ Blocked
+
+---
+
+## Dependency Graph
+
+```
+#1 (foundation) ──────────────────────────→ merge
+    │
+    ├── #2 (module A) ──→ #3 (module B) ──→ merge
+    │                        │
+    │                        ├── #4 ───────→ merge
+    │                        │
+    └── #5 (independent) ───┤
+                             │
+                             └── #6 (integration) → merge
+```
+
+**Parallelism notes**: {which tickets can run concurrently}
+
+---
+
+## Execution Log
+
+### {Date}
+
+{What happened. Decisions made. Problems hit. Keep it factual.}
+
+**Pre-implementation checklist:**
+- [ ] Spec complete with all decisions resolved
+- [ ] CLAUDE.md updated with phase status and doc index
+- [ ] Base branch clean and up to date
+- [ ] Required env vars / secrets set
+- [ ] Stack rules files in place
+
+---
+
+## Ticket Details
+
+### Ticket 1: {Name}
+**Branch**: `feat/{phase}-{name}`
+**Spec section**: §{X.Y}
+**Scope**:
+- {What to create/modify}
+**Files touched**: {list}
+**Verify**: {commands}
+**Depends on**: Nothing
+**Status**: ⬜
+**Notes**: —
+
+### Ticket 2: {Name}
+**Branch**: `feat/{phase}-{name}`
+**Spec section**: §{X.Y}
+**Scope**:
+- {What to create/modify}
+**Files touched**: {list}
+**Verify**: {commands}
+**Depends on**: Ticket 1
+**Status**: ⬜
+**Notes**: —
+
+<!-- Copy this block for each ticket -->
+
+---
+
+## Blockers & Decisions
+
+| Date | Item | Status | Resolution |
+|------|------|--------|------------|
+| | | ⬜ Pending | |
+
+---
+
+## Retrospective
+
+_Updated after each ticket. What went well, what was harder than expected, patterns discovered._
