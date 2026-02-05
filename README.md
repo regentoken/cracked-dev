@@ -8,6 +8,7 @@ Spec-driven development workflow for AI agents shipping code with quality.
 
 A structured workflow skill for AI coding agents (Claude, Codex, etc.) that enforces discipline across the full development lifecycle:
 
+- **Project Setup** — Bootstrap the context that makes agents effective: CLAUDE.md, stack rules, specs, spawn templates, and institutional memory.
 - **Planning** — Break epics into phases into tickets. Map dependencies. Write specs that agents can actually execute.
 - **Execution** — Branch-per-ticket git flow with mandatory verification (typecheck, lint, build) before every PR.
 - **Orchestration** — Spawn sub-agents for parallel work. Track streams. Use CLAUDE.md as institutional memory so agents don't repeat each other's mistakes.
@@ -27,7 +28,17 @@ AI agents shipping code via sub-agents. Specifically:
 
 Copy the `SKILL.md` file into your agent's skill directory, or reference it directly.
 
-### 2. Bootstrap your project
+### 2. Set up project context (Part 0)
+
+Before anything else, create the context files that make agents effective:
+- `CLAUDE.md` in project root (use `templates/CLAUDE.md.template`)
+- `TOOLS.md` with repo paths, URLs, env locations
+- Stack rules in `docs/dev/` for your frameworks
+- Detailed spec docs for every feature
+
+See SKILL.md Part 0 for the full setup guide and checklist.
+
+### 3. Bootstrap your project
 
 Copy `templates/CLAUDE.md.template` into your project root as `CLAUDE.md`. Fill in:
 - Project overview and stack
@@ -36,14 +47,14 @@ Copy `templates/CLAUDE.md.template` into your project root as `CLAUDE.md`. Fill 
 - Build/lint/test commands
 - Documentation index
 
-### 3. Plan your work
+### 4. Plan your work
 
 Use `templates/PHASE-TRACKER.md.template` to create a tracker for each phase. Break work into tickets with:
 - Clear scope (specific files to touch)
 - Explicit dependencies
 - Verification commands
 
-### 4. Execute
+### 5. Execute
 
 Point your agent at a ticket. The skill enforces:
 1. Read CLAUDE.md first (pre-flight)
@@ -53,7 +64,7 @@ Point your agent at a ticket. The skill enforces:
 5. Update CLAUDE.md with what happened
 6. Push and create a PR (don't merge)
 
-### 5. Orchestrate (optional)
+### 6. Orchestrate (optional)
 
 For multi-agent work, use the sub-agent spawn template in SKILL.md Part 3. Max 2 concurrent agents per repo. Track streams. Report progress.
 

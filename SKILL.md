@@ -14,7 +14,95 @@ tags: [development, workflow, git, ci, sub-agents, planning]
 
 # Cracked Dev
 
-Ship code fast, ship code right. Plan → Execute → Orchestrate.
+Ship code fast, ship code right. Setup → Plan → Execute → Orchestrate.
+
+---
+
+## Part 0: Project Setup — Making Agents Effective
+
+Most agents fail not because they're dumb, but because the project context is missing. Before you start executing tickets, set up these layers. This is the difference between agents that flail and agents that ship.
+
+### 1. CLAUDE.md (Project Context File)
+
+The single most important file in any agent-driven project. Every agent reads it first. Use the template at `templates/CLAUDE.md.template`.
+
+Must contain:
+- **Phase status table** — what's done, what's in progress, what's next
+- **Architecture rules** — hard-won "DO NOT do X" constraints. e.g., "Don't add webpack config to Next.js 15+ (uses Turbopack)", "Never import server functions from client components"
+- **Known issues & warnings** — accumulated mistakes with ⚠️ prefix so sub-agents don't repeat them
+- **Commands** — exact build/test/lint/deploy commands. No guessing.
+- **Doc index** — pointers to specs, stack rules, API docs
+- **Last commit log** — what just shipped, on what branch, what status
+
+### 2. TOOLS.md / Workspace Cheat Sheet
+
+Everything a sub-agent would waste 5 minutes discovering on its own:
+- Repo paths, deploy URLs, preview URLs
+- API endpoints and auth patterns (headers, tokens)
+- Git config (email, name, remote URLs)
+- Environment variable locations (.env files, CI secrets)
+- CLI tool paths and versions
+- Database connection info, admin dashboards
+
+### 3. Stack Rules Files
+
+Framework-specific coding patterns that prevent agents from writing code that "looks right" but doesn't work with your stack:
+
+```
+docs/dev/
+  ├── nextjs_rules.txt      # App Router patterns, server components
+  ├── database_rules.txt     # ORM conventions, migration patterns
+  └── api_conventions.txt    # Endpoint signatures, error handling
+```
+
+- Sub-agents load these during pre-flight before writing any code
+- Most frameworks ship official AI/LLM rules files now — find them, include them
+- Keep these practical: code patterns and examples, not philosophy
+
+### 4. Spec Documents
+
+The quality of your specs determines the quality of sub-agent output. Directly.
+
+- **Bad spec**: "add a scoring system"
+- **Good spec**: "create `src/scoring/record.ts` exporting `recordInteraction(platform: string, handle: string, action: string)` that computes a spam signal from interactions in the last 24h window, updates the user's composite score via `calculateComposite()`, and returns `{ score: number, signals: Signal[] }`"
+
+Include: exact schema/types, function signatures, data flow, edge cases, and what to do when things go wrong. If a sub-agent has to ask you a question, the spec failed.
+
+### 5. The Spawn Prompt
+
+This is the single most impactful thing. A vague spawn = vague results.
+
+Every spawn prompt must include:
+- **Exact file paths** to read and modify
+- **Exact branch name** to create from which base
+- **Exact verification commands** to run before pushing
+- **Scope boundaries** — "do NOT modify files outside X"
+- **Read order** — "read CLAUDE.md → spec doc → stack rules"
+- **What NOT to do** — based on known issues and past failures
+
+Template this. See the spawn template in Part 3. The more specific you are, the less you debug later.
+
+### 6. Institutional Memory
+
+Every failure should be written down somewhere. This is what makes the 10th sub-agent dramatically better than the 1st.
+
+- Add failures to CLAUDE.md Known Issues, or maintain a `docs/lessons-learned.md`
+- Sub-agents read this during pre-flight and avoid repeating mistakes
+- A catastrophic multi-commit revert spiral becomes a one-line warning that saves hours
+- Include: what went wrong, why, and what to do instead
+
+The pattern: agent fails → human or agent documents the failure → next agent reads the doc → next agent doesn't fail the same way. Compound this over weeks and your agents get shockingly reliable.
+
+### Quick Setup Checklist
+
+- [ ] `CLAUDE.md` created with phase status, architecture rules, commands, known issues
+- [ ] `TOOLS.md` or equivalent with repo paths, URLs, env locations
+- [ ] Stack rules files in `docs/dev/` for each framework in your stack
+- [ ] Spec docs detailed enough for a sub-agent to execute without questions
+- [ ] Spawn prompt template ready with scope boundaries and read order
+- [ ] Known issues documented from every previous failure
+
+Do this before spawning your first sub-agent. Skip it and you'll spend more time debugging agents than writing code.
 
 ---
 
