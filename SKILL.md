@@ -1,15 +1,8 @@
 ---
 name: cracked-dev
-description: >
-  Spec-driven development workflow for AI agents shipping code with quality.
-  Covers the full lifecycle: planning (epics → phases → tickets), execution
-  (branch → verify → PR), and orchestration (sub-agent spawning, parallel
-  streams, institutional memory). Use when building features from specs,
-  executing development tickets, or coordinating multi-agent work.
-version: 1.0.0
-author: regentoken
-license: MIT
-tags: [development, workflow, git, ci, sub-agents, planning]
+description: Spec-driven development workflow for AI agents shipping code with quality. Covers planning (epics → phases → tickets), execution (branch → verify → PR), and orchestration (sub-agent spawning, parallel streams, institutional memory).
+homepage: https://github.com/regentoken/cracked-dev
+metadata: {"openclaw":{"emoji":"🚀"}}
 ---
 
 # Cracked Dev
