@@ -317,6 +317,78 @@ Do NOT modify files outside: {scoped file list} and CLAUDE.md.
 
 Be explicit. Agents do exactly what you tell them. Ambiguity creates scope creep.
 
+### Claude Code CLI for Ticket Execution
+
+For well-scoped tickets with clear file boundaries, use Claude Code CLI with `--dangerously-skip-permissions` to avoid interactive confirmation prompts.
+
+**⚠️ Only use this flag when:**
+- Ticket scope is explicitly defined (exact files to create/modify)
+- Working in a feature branch (never on main/dev directly)
+- The ticket spec is detailed enough that no clarification is needed
+- You trust the agent won't need to reach outside the defined scope
+
+**Spawn Pattern (background, no prompts):**
+
+```bash
+cd /path/to/project && claude --dangerously-skip-permissions -p "
+Execute Ticket {N}: {Name}
+
+1. Read CLAUDE.md for project context
+2. Read {spec-file} for requirements
+3. Create/modify ONLY these files:
+   - {file1}
+   - {file2}
+4. Run: {verification-commands}
+5. Commit with message: 'type(scope): description'
+6. Push to origin/{branch}
+
+Do NOT modify files outside scope.
+When done, run: openclaw gateway wake --text 'Done: {summary}' --mode now
+"
+```
+
+**Key flags:**
+- `--dangerously-skip-permissions` — bypasses file creation/edit confirmations
+- `-p` / `--print` — non-interactive mode, prints output and exits
+- Combined: agent runs autonomously, writes files, exits when done
+
+**From OpenClaw (orchestrating Claude Code):**
+
+```bash
+exec pty:true workdir:/path/to/project background:true command:"claude --dangerously-skip-permissions -p 'your prompt here'"
+```
+
+**When NOT to use `--dangerously-skip-permissions`:**
+- Exploratory work where scope may expand
+- Tickets that might need human judgment mid-execution
+- Any work touching production configs, secrets, or deploy scripts
+- First-time work on unfamiliar codebases
+
+**Fallback: `--permission-mode acceptEdits`**
+
+If `--dangerously-skip-permissions` feels too risky, use `--permission-mode acceptEdits` as a safer fallback:
+
+```bash
+claude --permission-mode acceptEdits -p "your prompt"
+```
+
+This auto-approves file edits but still prompts for bash commands — useful when:
+- Ticket only writes/modifies code (no shell commands needed)
+- You want guardrails on potentially destructive operations
+- Working on sensitive parts of the codebase
+
+**Permission mode options:**
+| Mode | File Edits | Bash Commands | Use Case |
+|------|-----------|---------------|----------|
+| `default` | Ask | Ask | Interactive work |
+| `acceptEdits` | Auto ✅ | Ask | Code-only tickets (fallback) |
+| `bypassPermissions` | Auto ✅ | Auto ✅ | Well-scoped tickets (primary) |
+| `plan` | Show only | Show only | Review before execute |
+
+**Recommended escalation:**
+1. Try `--permission-mode acceptEdits` first for code-focused tickets
+2. Escalate to `--dangerously-skip-permissions` only when bash automation is needed AND scope is locked
+
 ### Parallel Stream Management
 
 **Max 2 concurrent sub-agents** on the same repo. More than that and you get merge conflicts, race conditions on CLAUDE.md, and chaos.
